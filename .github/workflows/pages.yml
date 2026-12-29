@@ -1,0 +1,35 @@
+name: Website
+on:
+  push:
+    branches: [main]
+    paths: [site/**, .github/website.py, .github/workflows/pages.yml]
+  release:
+    types: [published, edited, unpublished, deleted]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    if: github.event.repository.visibility == 'public' && github.repository == 'rapidrabbit76/maju' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare website and check release availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh api "repos/$GITHUB_REPOSITORY/releases" | python3 .github/website.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

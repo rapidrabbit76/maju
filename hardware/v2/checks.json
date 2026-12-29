@@ -1,0 +1,182 @@
+[
+  {
+    "phone_mm": [
+      130,
+      60,
+      6
+    ],
+    "stops_mm": [
+      66,
+      31
+    ],
+    "lift_mm": 0,
+    "guide_mm": [
+      38,
+      28.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 89.56,
+    "lowest_y_mm": -89.558,
+    "minimum_axis_height_for_10mm_table_gap": 100
+  },
+  {
+    "phone_mm": [
+      130,
+      60,
+      15
+    ],
+    "stops_mm": [
+      66,
+      31
+    ],
+    "lift_mm": 9,
+    "guide_mm": [
+      38,
+      28.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 89.56,
+    "lowest_y_mm": -89.558,
+    "minimum_axis_height_for_10mm_table_gap": 100
+  },
+  {
+    "phone_mm": [
+      130,
+      90,
+      6
+    ],
+    "stops_mm": [
+      66,
+      47
+    ],
+    "lift_mm": 0,
+    "guide_mm": [
+      38,
+      12.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 92.409,
+    "lowest_y_mm": -92.409,
+    "minimum_axis_height_for_10mm_table_gap": 103
+  },
+  {
+    "phone_mm": [
+      130,
+      90,
+      15
+    ],
+    "stops_mm": [
+      66,
+      47
+    ],
+    "lift_mm": 9,
+    "guide_mm": [
+      38,
+      12.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 92.409,
+    "lowest_y_mm": -92.409,
+    "minimum_axis_height_for_10mm_table_gap": 103
+  },
+  {
+    "phone_mm": [
+      180,
+      60,
+      6
+    ],
+    "stops_mm": [
+      92,
+      31
+    ],
+    "lift_mm": 0,
+    "guide_mm": [
+      12,
+      28.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 114.438,
+    "lowest_y_mm": -114.438,
+    "minimum_axis_height_for_10mm_table_gap": 125
+  },
+  {
+    "phone_mm": [
+      180,
+      60,
+      15
+    ],
+    "stops_mm": [
+      92,
+      31
+    ],
+    "lift_mm": 9,
+    "guide_mm": [
+      12,
+      28.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 114.438,
+    "lowest_y_mm": -114.438,
+    "minimum_axis_height_for_10mm_table_gap": 125
+  },
+  {
+    "phone_mm": [
+      180,
+      90,
+      6
+    ],
+    "stops_mm": [
+      92,
+      47
+    ],
+    "lift_mm": 0,
+    "guide_mm": [
+      12,
+      12.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 114.682,
+    "lowest_y_mm": -114.678,
+    "minimum_axis_height_for_10mm_table_gap": 125
+  },
+  {
+    "phone_mm": [
+      180,
+      90,
+      15
+    ],
+    "stops_mm": [
+      92,
+      47
+    ],
+    "lift_mm": 9,
+    "guide_mm": [
+      12,
+      12.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 114.682,
+    "lowest_y_mm": -114.678,
+    "minimum_axis_height_for_10mm_table_gap": 125
+  },
+  {
+    "phone_mm": [
+      159.21,
+      75.21,
+      8.1
+    ],
+    "stops_mm": [
+      80,
+      39
+    ],
+    "lift_mm": 3,
+    "guide_mm": [
+      24,
+      20.5
+    ],
+    "rotation_samples": 91,
+    "radius_mm": 104.086,
+    "lowest_y_mm": -104.083,
+    "minimum_axis_height_for_10mm_table_gap": 115
+  }
+]

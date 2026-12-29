@@ -1,0 +1,23 @@
+{
+  "maju_plugin": 1,
+  "id": "dice",
+  "name": "Dice",
+  "version": "1.0.0",
+  "author": "Maju",
+  "description": "Rolls dice, shows the result and reacts to it.",
+  "python": "main.py",
+  "permissions": ["screen", "move"],
+  "tools": [
+    {
+      "name": "roll",
+      "description": "Rolls dice when someone asks for a die, a coin flip or a random number.",
+      "input": {
+        "sides": { "type": "integer", "description": "Sides of one die. 6 if not said, 2 for a coin" },
+        "count": { "type": "integer", "description": "How many dice, 1 to 10. 1 if not said" }
+      }
+    }
+  ],
+  "settings": [
+    { "key": "celebrate", "type": "switch", "label": "Celebrate the highest roll", "default": true }
+  ]
+}

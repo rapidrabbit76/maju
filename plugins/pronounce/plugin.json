@@ -1,0 +1,14 @@
+{
+  "maju_plugin": 1,
+  "id": "pronounce",
+  "name": "Pronunciation",
+  "version": "1.0.0",
+  "author": "Maju",
+  "description": "Changes how the voice reads words you choose. Subtitles stay as they are.",
+  "python": "main.py",
+  "permissions": ["listen", "change"],
+  "changes": ["speech"],
+  "settings": [
+    { "key": "words", "type": "text", "label": "Words", "hint": "written=read, separated by commas", "default": "SQL=sequel, GIF=jif" }
+  ]
+}

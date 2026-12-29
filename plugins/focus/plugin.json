@@ -1,0 +1,24 @@
+{
+  "maju_plugin": 1,
+  "id": "focus",
+  "name": "Focus timer",
+  "version": "1.0.1",
+  "author": "Maju",
+  "description": "Runs a focus session, shows the time left and tells you when to rest.",
+  "python": "main.py",
+  "permissions": ["say", "screen", "move"],
+  "events": ["pet"],
+  "tools": [
+    {
+      "name": "start",
+      "description": "Starts a focus session (pomodoro) when someone wants to concentrate.",
+      "input": { "minutes": { "type": "integer", "description": "Length, if they said one" } }
+    },
+    { "name": "stop", "description": "Ends the running focus session." },
+    { "name": "left", "description": "How long the running focus session still has." }
+  ],
+  "settings": [
+    { "key": "minutes", "type": "number", "label": "Usual length", "hint": "In minutes", "default": 25 },
+    { "key": "message", "type": "text", "label": "What to say at the end", "default": "Time is up. Take a break." }
+  ]
+}

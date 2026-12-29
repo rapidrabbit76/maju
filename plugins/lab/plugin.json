@@ -1,0 +1,12 @@
+{
+  "maju_plugin": 1,
+  "id": "lab",
+  "name": "Lab",
+  "version": "1.0.0",
+  "author": "Maju",
+  "description": "Shows what a plugin inside the robot can do: its own console page, a changed tool and a wrapped function.",
+  "inside": "main.py",
+  "settings": [
+    { "key": "calm", "type": "switch", "label": "Calm mode", "hint": "Replaces every gesture with a small nod", "default": false }
+  ]
+}

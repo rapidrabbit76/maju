@@ -1,0 +1,15 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github
+      - run: node --test brain/tests/*.test.mjs
+      - run: shellcheck -x mac/*.sh phone/release.sh site/*.sh
+      - run: git diff --check

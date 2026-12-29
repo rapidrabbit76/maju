@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maju</title>
+<link rel="stylesheet" href="/web/boltty.css"><style>
+body{margin:0 auto;max-width:760px;padding:32px 20px 80px;background:var(--bt-side);line-height:1.65;font-size:15px}h1{font-size:28px}h2{margin-top:38px;font-size:20px}h3{margin-top:26px;font-size:16px}
+pre{overflow:auto;padding:16px;border-radius:14px;background:var(--bt-surface);font:13px/1.55 ui-monospace,Menlo,monospace}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--bt-surface);border-radius:6px;padding:1px 6px}
+table{display:block;overflow-x:auto;border-collapse:collapse}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--bt-line);vertical-align:top}</style>
+<body class="boltty"><h1>Make a face</h1><p>A few pictures and one text file in a zip become a face for Maju. You don't write any code.</p><h2>The quick way</h2><ol><li>Download a sample zip in the console under <b>Face and motion → Picture faces</b>.</li><li>Unzip it and replace the pictures with yours. Keep the file names.</li><li>Change <code>name</code> in <code>face.json</code>.</li><li>Zip it again and press <b>Add zip</b>.</li></ol><p>If something is wrong, Maju names the file and the problem.</p><h2>Two kinds</h2><table><tr><th>Kind</th><th>Choose it when</th><th>Expressions</th></tr><tr><td><code>eyes</code></td><td>One or two eye pictures are enough</td><td>Maju makes them by moving lids, size and tilt</td></tr><tr><td><code>full</code></td><td>You want your picture to fill the whole phone</td><td>You add a picture for each one</td></tr></table><p>Use only one of them in <code>face.json</code>.</p><h2>Eye pictures</h2><pre>my-face.zip
+  face.json
+  eye.png
+  pupil.png
+  closed.png</pre><pre>{
+  &quot;maju&quot;: 1,
+  &quot;name&quot;: &quot;Cookie&quot;,
+  &quot;background&quot;: &quot;#1a1210&quot;,
+  &quot;tint&quot;: &quot;#ffbe4a&quot;,
+  &quot;eyes&quot;: {
+    &quot;eye&quot;: &quot;eye.png&quot;,
+    &quot;pupil&quot;: &quot;pupil.png&quot;,
+    &quot;closed&quot;: &quot;closed.png&quot;,
+    &quot;size&quot;: 1,
+    &quot;gap&quot;: 1.15,
+    &quot;gaze&quot;: 0.16
+  },
+  &quot;moods&quot;: {
+    &quot;love&quot;: { &quot;eye&quot;: &quot;heart.png&quot; }
+  }
+}</pre><p>Only <code>eye</code> is required.</p><table><tr><th>Name</th><th>Meaning</th></tr><tr><td><code>eye</code></td><td>The left eye. The right eye is its mirror image</td></tr><tr><td><code>right</code></td><td>Add this only if the right eye looks different</td></tr><tr><td><code>pupil</code></td><td>Follows people. It shows only where the eye picture is</td></tr><tr><td><code>closed</code>, <code>closed_right</code></td><td>A closed eye. Without it, the eye is squeezed flat to blink</td></tr><tr><td><code>mouth</code></td><td>The mouth at rest</td></tr><tr><td><code>talk</code></td><td>The open mouth while talking</td></tr><tr><td><code>size</code></td><td>Eye size, 0.5 to 1.8. Default 1</td></tr><tr><td><code>gap</code></td><td>Distance between the eyes, 0.7 to 2. Default 1.12</td></tr><tr><td><code>gaze</code></td><td>How far the pupil moves, 0 to 0.4. Default 0.16</td></tr><tr><td><code>lids</code></td><td><code>false</code> stops Maju from cutting the eye with lids</td></tr></table><p>The pupil and the mouth use the same scale as <code>eye</code>. If <code>eye</code> is 400 pixels wide and <code>pupil</code> is 200, the pupil is half as wide as the eye.</p><p>A picture in <code>moods</code> is used as it is, without lids or stretching. You can replace <code>eye</code>, <code>right</code>, <code>pupil</code>, <code>closed</code>, <code>closed_right</code>, <code>mouth</code> and <code>talk</code>.</p><h2>The whole screen</h2><pre>{
+  &quot;maju&quot;: 1,
+  &quot;name&quot;: &quot;Retro TV&quot;,
+  &quot;background&quot;: &quot;#081622&quot;,
+  &quot;fit&quot;: &quot;cover&quot;,
+  &quot;full&quot;: {
+    &quot;image&quot;: [&quot;idle-1.png&quot;, &quot;idle-2.png&quot;],
+    &quot;fps&quot;: 1,
+    &quot;blink&quot;: &quot;blink.png&quot;,
+    &quot;talk&quot;: [&quot;talk-1.png&quot;, &quot;talk-2.png&quot;]
+  },
+  &quot;moods&quot;: {
+    &quot;happy&quot;: &quot;happy.png&quot;,
+    &quot;asleep&quot;: { &quot;image&quot;: [&quot;sleep-1.png&quot;, &quot;sleep-2.png&quot;], &quot;fps&quot;: 1 }
+  }
+}</pre><table><tr><th>Name</th><th>Meaning</th></tr><tr><td><code>image</code></td><td>One picture, or up to 24 that play in order</td></tr><tr><td><code>fps</code></td><td>Pictures per second, 1 to 24. Default 8</td></tr><tr><td><code>blink</code></td><td>The moment of a blink</td></tr><tr><td><code>talk</code></td><td>Pictures that alternate while Maju talks</td></tr><tr><td><code>fit</code></td><td><code>cover</code> fills the screen and crops. <code>contain</code> shows the whole picture</td></tr></table><p>An expression without a picture uses the ones in <code>full</code>. Subtitles appear over the picture without moving it. Under <b>Face and motion</b>, you can hide subtitles or change their size, background color, and opacity. Set the opacity to 0% for a transparent background.</p><p>About 1560 × 720 works well. Screens differ, so keep eyes and mouth inside the middle 70%. When the phone turns to portrait and the sides would be cropped too much, Maju shrinks the picture and fills the rest with <code>background</code>.</p><h2>Expression names</h2><p><code>neutral</code>, <code>happy</code>, <code>love</code>, <code>surprised</code>, <code>sad</code>, <code>angry</code>, <code>thinking</code>, <code>sleepy</code>, <code>excited</code>, <code>shy</code>, <code>dizzy</code>, <code>wink</code>, <code>bored</code>, <code>suspicious</code>, <code>proud</code>, <code>cry</code>, <code>hot</code> when the motors are warm, and <code>asleep</code> when the room is dark</p><h2>Values for both kinds</h2><table><tr><th>Name</th><th>Meaning</th></tr><tr><td><code>maju</code></td><td>Format number. It is 1</td></tr><tr><td><code>name</code></td><td>Up to 20 characters</td></tr><tr><td><code>author</code></td><td>Optional</td></tr><tr><td><code>background</code></td><td>Color behind the face. Default <code>#000000</code></td></tr><tr><td><code>backdrop</code></td><td>Picture behind the face. It fills the screen</td></tr><tr><td><code>tint</code></td><td>Color for shapes without a picture, such as hearts and spirals, and for the mouth</td></tr></table><h2>Limits</h2><ul><li>20 MB per zip, 80 files, 80 MB unzipped</li><li>PNG, WebP or JPEG. Use PNG or WebP for transparency</li><li>Eye pictures over 640 pixels and screen pictures over 1600 pixels are scaled down</li><li>24 million pixels in total, about 21 pictures at 1560 × 720</li><li>20 faces</li></ul><p>Zips from other people are safe to add. Maju reads the pictures, saves new copies and drops every other file.</p></body></html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maju · Give your AI a body.</title>
+  <meta name="description" content="Turn an Android phone into a desk robot with an Apple silicon Mac and your choice of AI. Try Maju’s expressions, connect an agent or add an SO-101 arm.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="Maju · Give your AI a body.">
+  <meta property="og:image" content="https://rapidrabbit76.github.io/maju/images/social.png">
+  <meta property="og:image:alt" content="Maju, a desk robot with an Android phone for a face">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="page.css">
+  <script defer src="face.js"></script>
+  <script defer src="languages.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="container">
+    <a class="logo" href="#top"><img src="images/icon.png" alt="" width="38" height="38">Maju</a>
+    <nav>
+      <a href="#agents" data-i18n="agents">Agents</a>
+      <a href="#faces" data-i18n="faces">Faces</a>
+      <a href="#plugins" data-i18n="plugins">Plugins</a>
+      <a href="#guides" data-i18n="guides">Guides</a>
+    </nav>
+    <label class="language">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span class="visually-hidden" data-i18n="language">Language</span>
+      <select id="language">
+        <option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option>
+        <option value="ja" lang="ja">日本語</option><option value="zh" lang="zh">简体中文</option>
+      </select>
+    </label>
+    <a class="github" href="https://github.com/rapidrabbit76/maju">GitHub ↗</a>
+  </header>
+  <main id="main">
+    <section class="container hero">
+      <div>
+        <span class="tag" data-i18n="project">Open-source desk robot</span>
+        <h1><span data-i18n="headline">Give your AI</span> <em data-i18n="accent">a body.</em></h1>
+        <p class="lead" data-i18n="intro">Your Android phone is Maju’s face. Your Mac runs the server. Pick an AI to talk to, or watch your agent work on the phone. Add an arm if you want Maju to turn and nod.</p>
+        <div class="actions">
+          <a class="button primary" href="#download" data-i18n="start">Get started</a>
+          <a class="button" href="#build" data-i18n="build">Build the arm</a>
+        </div>
+        <p class="small">Apple silicon · macOS 14+ · Android 10+ ARM64</p>
+        <a class="link" href="#materials" data-i18n="materialsLink">See all parts and tools ↓</a>
+      </div>
+      <figure>
+        <div class="robot">
+          <img src="images/concept.webp" width="1254" height="1254" alt="Android phone on an SO-101 robot arm" data-alt="robot">
+          <canvas id="face" aria-hidden="true"></canvas>
+          <div class="moods">
+            <span data-i18n="try">Try a face</span>
+            <button data-mood="happy" aria-pressed="false"><svg viewBox="0 0 32 20"><path d="M3 13Q8 1 13 13M19 13Q24 1 29 13"/></svg><span class="visually-hidden" data-i18n="happy">Happy</span></button>
+            <button data-mood="love" aria-pressed="false"><svg viewBox="0 0 32 20" class="heart"><path d="M8 17C-8 4 5 0 8 6C11 0 24 4 8 17M24 17C8 4 21 0 24 6C27 0 40 4 24 17"/></svg><span class="visually-hidden" data-i18n="love">In love</span></button>
+            <button data-mood="wink" aria-pressed="false"><svg viewBox="0 0 32 20"><path d="M8 5v10M20 6l8 5-8 4"/></svg><span class="visually-hidden" data-i18n="wink">Wink</span></button>
+            <button data-mood="sleepy" aria-pressed="false"><svg viewBox="0 0 32 20"><path d="M3 9Q8 18 13 9M19 9Q24 18 29 9"/></svg><span class="visually-hidden" data-i18n="sleepy">Sleepy</span></button>
+          </div>
+        </div>
+        <figcaption class="small" data-i18n="concept">Concept image with a live face. Move your pointer to catch its eye.</figcaption>
+      </figure>
+    </section>
+
+    <section id="download" class="container section">
+      <h2 data-i18n="setup">First, get it talking.</h2>
+      <p class="note" data-i18n="access">Until the first release, build from source. You can try the console with a simulated arm before connecting a phone.</p>
+      <p class="note" data-i18n="verify" hidden>Check both files against SHA256SUMS.txt before installing. The Mac app includes the Android app.</p>
+      <div class="actions">
+        <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/README.md#build-from-source" data-ko="README.ko.md#소스에서-실행하기" data-i18n="source">Build from source ↗</a>
+        <a class="link" href="#privacy" data-i18n="privacyLink">Privacy and permissions ↓</a>
+        <a class="link" data-asset="SHA256SUMS.txt" hidden>SHA256SUMS.txt ↓</a>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="mac">Install on your Mac</h3>
+          <p data-i18n="macInfo">Open Maju and follow setup in your browser. Allow 1.5 GB plus speech models. macOS may block the app because it isn’t notarized.</p>
+          <a class="button" data-asset="Maju.dmg" hidden>Mac · DMG ↓</a>
+        </li>
+        <li>
+          <h3 data-i18n="phone">Pair your phone</h3>
+          <p data-i18n="phoneInfo">Enable USB debugging, plug in your phone and install the app from the console. Pair it by matching the numbers. You can switch to Wi-Fi later.</p>
+          <a class="button" data-asset="Maju.apk" hidden>Android · APK ↓</a>
+        </li>
+        <li>
+          <h3 data-i18n="ai">Pick an AI</h3>
+          <p data-i18n="aiInfo">Choose an agent on your Mac, use Ollama or enter your own API key in the console. Pick a voice, then tap the phone and say hello.</p>
+          <a class="button" href="https://github.com/rapidrabbit76/maju/blob/main/README.md#install" data-ko="README.ko.md#설치와-연결" data-i18n="install">Setup guide ↗</a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="agents" class="ink">
+      <div class="container pair section">
+        <div>
+          <p class="eyebrow">Claude Code · Codex · OpenCode</p>
+          <h2 data-i18n="agentTitle">“How’s the build going?”</h2>
+          <p class="lead" data-i18n="agentInfo">Connect an agent over MCP to show test results on your phone. Or give it a voice request. Your agent can use its existing tools and files, so check its permissions first.</p>
+          <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/README.md#use-it-with-your-agent" data-ko="README.ko.md#에이전트와-연결하기" data-i18n="connect">Connect an agent ↗</a>
+        </div>
+        <img class="screen" src="images/agent-screen.webp" width="1360" height="1000" alt="Example: Claude Code deploying a blog, 68% complete" data-alt="screen" loading="lazy">
+      </div>
+    </section>
+
+    <div class="container section">
+      <section id="faces">
+        <p class="eyebrow" data-i18n="faces">Faces</p>
+        <h2 data-i18n="faceTitle">Draw a face of your own.</h2>
+        <p class="note" data-i18n="faceInfo">Try a sample or replace the pictures in its ZIP. In the console, open Face and motion → Picture faces and add the ZIP.</p>
+        <div class="gallery">
+          <a href="samples/eyes.zip" download="eyes.zip"><img src="images/eyes.webp" alt="" width="780" height="360" loading="lazy"><strong>Cookie</strong><span data-i18n="eyes">Moving eyes</span><b>ZIP ↓</b></a>
+          <a href="samples/full.zip" download="full.zip"><img src="images/full.webp" alt="" width="780" height="360" loading="lazy"><strong>Retro TV</strong><span data-i18n="full">Full screen</span><b>ZIP ↓</b></a>
+        </div>
+      </section>
+      <section id="plugins">
+        <p class="eyebrow" data-i18n="plugins">Plugins</p>
+        <h2 data-i18n="pluginTitle">What else can it do?</h2>
+        <p class="note" data-i18n="pluginInfo">Open Plugins in the console, add a ZIP and review its permissions before switching it on. You can remove it without restarting.</p>
+        <ul>
+          <li><h3>Dice</h3><p data-i18n="dice">Roll dice and see the result. Uses the screen and arm.</p><a href="samples/dice.zip" download="dice.zip">ZIP ↓</a></li>
+          <li><h3>Focus timer</h3><p data-i18n="focus">Watch the countdown and hear when to rest. Uses voice, screen and arm.</p><a href="samples/focus.zip" download="focus.zip">ZIP ↓</a></li>
+          <li><h3>Pronunciation</h3><p data-i18n="pronounce">Change how words sound while keeping the subtitles. Reads events and edits speech.</p><a href="samples/pronounce.zip" download="pronounce.zip">ZIP ↓</a></li>
+          <li><h3>Lab</h3><p><strong data-i18n="warning">Full access. Only run code you trust.</strong> <span data-i18n="lab">Adds a console page and changes gestures. Runs inside the server without a sandbox.</span></p><a href="samples/lab.zip" download="lab.zip">ZIP ↓</a></li>
+        </ul>
+        <a class="link" href="#guides" data-i18n="make">Make a plugin or face ↓</a>
+      </section>
+    </div>
+
+    <section id="build" class="lime">
+      <div class="container pair section">
+        <img src="images/head-parts.webp" width="1450" height="1160" alt="Exploded view of the printed phone mount" data-alt="parts" loading="lazy">
+        <div>
+          <p class="eyebrow" data-i18n="optional">Optional hardware</p>
+          <h2 data-i18n="armTitle">Add a nod.</h2>
+          <p class="lead" data-i18n="armInfo">Replace the gripper on an SO-101 follower arm with a printed phone mount. Now Maju can turn to face you.</p>
+          <p data-i18n="safety">Leave 30 cm clear around the arm. Hold the phone screen for two seconds to lower it. Support the arm before cutting power.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/rapidrabbit76/maju/blob/main/docs/hardware.md" data-ko="hardware/v2/README.ko.md" data-i18n="assembly">Assembly guide ↗</a>
+            <a href="https://github.com/rapidrabbit76/maju/tree/main/hardware/v2/Print/Split" data-i18n="print">Print files ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="materials" class="container section">
+      <h2 data-i18n="materials">Parts and tools</h2>
+      <p class="note" data-i18n="materialsIntro">Start with a Mac and a phone. The moving build below uses a 12 V SO-101 follower and a bare Redmi Note 7.</p>
+      <dl>
+        <dt data-i18n="baseKit">For conversation</dt>
+        <dd data-i18n="baseList">1 Apple silicon Mac with macOS 14+, 1 ARM64 Android 10+ phone with a front camera, microphone and speaker, and 1 flexible USB data cable. Pick an AI or agent. Use a charger on Wi-Fi.</dd>
+        <dt data-i18n="armKit">Arm and power</dt>
+        <dd><p data-i18n="armList">1 SO-101 follower with frame, fasteners, 6 Feetech STS3215 servos, horns and cables. Reuse servo 6. Add 1 Waveshare-compatible USB servo board with mount, 1 USB data cable, 1 matching 12 V supply and 2 desk clamps.</p>
+          <strong data-i18n="voltage">Never connect a 7.4 V motor to 12 V.</strong></dd>
+        <dt data-i18n="prints">Printed parts</dt>
+        <dd><p data-i18n="filament">Black PLA Basic: 427.54 g for the stock follower and 98.09 g for the V2 mount. White PLA Matte: 5.96 g for caps and lifts. Estimated total: 531.59 g, including supports.</p>
+          <p data-i18n="plates">The head alone uses 104.05 g. Print plates 01–04. Add plate 05 for phones over 9 mm thick (+7 g). The green PLA Basic alternative to plate 04 uses 5.54 g.</p></dd>
+        <dt data-i18n="bolts">Mount fasteners</dt>
+        <dd><p data-i18n="boltList">For an 8.1 mm phone: M3×8 × 4, M3×10 × 8, M3×12 × 16 and 20 M3 nuts. Use ISO 7380 button heads without flanges, 0.5 mm pitch, and nuts with 5.5 mm flats.</p>
+          <p data-i18n="thickness">This includes 8 cap screws. For a different phone, replace those 8 according to thickness, including the case.</p>
+          <a href="https://github.com/rapidrabbit76/maju/blob/main/docs/hardware.md#set-the-size" data-ko="README.ko.md#다른-폰을-쓴다면" data-i18n="sizeGuide">Check screw lengths ↗</a></dd>
+        <dt data-i18n="tools">Pads and tools</dt>
+        <dd data-i18n="toolList">4 rear EVA pads (0.5 mm), 4 cap pads (1–1.5 mm as needed), tape, 2 mm hex key, 5.5 mm wrench, #0 and #1 Phillips drivers and a dummy phone. Use a print service or a 3D printer. Reference: X2D, 0.4 mm nozzle, textured PEI.</dd>
+        <dt data-i18n="riser">Optional desk riser</dt>
+        <dd data-i18n="riserList">50 mm riser (138.20 g) and test gauge (7.04 g) in purple PLA Basic. Add 4 M3 heat-set inserts, 4 matching bolts and a soldering iron with an insert tip. The phone mount itself needs no inserts.</dd>
+      </dl>
+      <div class="actions">
+        <a class="button" href="https://github.com/rapidrabbit76/maju/blob/main/docs/hardware.md#parts" data-ko="README.ko.md#준비물" data-i18n="partsGuide">Full build list ↗</a>
+        <a href="https://github.com/rapidrabbit76/maju/tree/main/hardware/v2/STL" data-i18n="individual">Individual STL files ↗</a>
+      </div>
+    </section>
+
+    <section id="guides" class="container pair section">
+      <div>
+        <h2 data-i18n="guides">Guides</h2>
+        <a class="link" lang="ko" hreflang="ko" href="https://github.com/rapidrabbit76/maju/blob/main/README.ko.md">한국어 사용 안내서 ↗</a>
+        <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/docs/faces.md" data-doc="faces" data-i18n="faceDoc">Make a face ↗</a>
+        <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/docs/plugins.md" data-doc="plugins" data-i18n="pluginDoc">Write a plugin ↗</a>
+        <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/docs/privacy.md" data-doc="privacy" data-i18n="dataGuide">Data storage and deletion ↗</a>
+        <a class="link" href="https://github.com/rapidrabbit76/maju/blob/main/SECURITY.md" data-i18n="security">Report a security concern ↗</a>
+      </div>
+      <div id="privacy" tabindex="-1">
+        <details><summary data-i18n="privacy">What leaves my Mac?</summary><p data-i18n="privacyInfo">Your AI receives text, robot status and relevant memories. ElevenLabs receives audio for recognition or text for speech if selected. A saved city enables periodic Open-Meteo requests. The Mac app checks GitHub for updates.</p></details>
+        <details><summary data-i18n="mic">When is the microphone on?</summary><p data-i18n="micInfo">With microphone access, the phone can send audio to your Mac before you tap, for example to listen for Maju’s name or a follow-up. Review voice settings and ask people nearby first. Revoke microphone access in Android to stop recording.</p></details>
+        <details><summary data-i18n="camera">When does it take a photo?</summary><p data-i18n="cameraInfo">Face tracking runs on the phone. Ask it to look at something and it sends a photo to your AI. Tap during the countdown to cancel. An external agent needs your permission each time.</p></details>
+        <details><summary data-i18n="cost">Do I need a subscription?</summary><p data-i18n="costInfo">Maju itself is free. You can run a local model with Ollama. Cloud AI and voice services may charge you for usage.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <a class="logo" href="#top"><img src="images/icon.png" alt="" width="32" height="32">Maju</a>
+    <a href="https://github.com/rapidrabbit76/maju/issues" data-i18n="issue">Report an issue ↗</a>
+    <a href="https://github.com/rapidrabbit76/maju/blob/main/THIRD_PARTY.md">MIT · CC BY 4.0</a>
+  </footer>
+</body>
+</html>

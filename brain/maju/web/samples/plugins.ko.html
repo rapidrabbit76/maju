@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maju</title>
+<link rel="stylesheet" href="/web/boltty.css"><style>
+body{margin:0 auto;max-width:760px;padding:32px 20px 80px;background:var(--bt-side);line-height:1.65;font-size:15px}h1{font-size:28px}h2{margin-top:38px;font-size:20px}h3{margin-top:26px;font-size:16px}
+pre{overflow:auto;padding:16px;border-radius:14px;background:var(--bt-surface);font:13px/1.55 ui-monospace,Menlo,monospace}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--bt-surface);border-radius:6px;padding:1px 6px}
+table{display:block;overflow-x:auto;border-collapse:collapse}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--bt-line);vertical-align:top}</style>
+<body class="boltty"><h1>플러그인 만들기</h1><p>플러그인은 마주에 새 기능을 더하는 작은 프로그램입니다. Python이나 Node.js로 만듭니다. 쓰는 사람은 콘솔에서 zip으로 넣고, 켜고 끄고, 뺍니다. 로봇을 다시 켜지 않아도 됩니다.</p><h2>먼저 하나 써 보기</h2><ol><li>콘솔의 <b>플러그인</b>에서 주사위 견본을 받습니다.</li><li><b>zip 넣기</b>로 넣고, 스위치를 켜서 권한을 허락합니다.</li><li>"주사위 굴려 줘"라고 말합니다.</li></ol><h2>가장 작은 플러그인</h2><pre>hello/
+  plugin.json
+  main.py
+  maju_plugin.py</pre><pre>{
+  &quot;maju_plugin&quot;: 1,
+  &quot;id&quot;: &quot;hello&quot;,
+  &quot;name&quot;: &quot;인사&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;이름을 부르며 인사합니다.&quot;,
+  &quot;python&quot;: &quot;main.py&quot;,
+  &quot;permissions&quot;: [&quot;move&quot;],
+  &quot;tools&quot;: [
+    {
+      &quot;name&quot;: &quot;greet&quot;,
+      &quot;description&quot;: &quot;누군가에게 이름을 부르며 인사할 때 쓴다.&quot;,
+      &quot;input&quot;: { &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;인사할 사람&quot; } },
+      &quot;required&quot;: [&quot;name&quot;]
+    }
+  ]
+}</pre><pre>from maju_plugin import Plugin
+
+robot = Plugin()
+
+@robot.tool
+def greet(name):
+    robot.act(&quot;happy&quot;, &quot;nod&quot;)
+    return f&quot;{name}에게 반갑게 인사해라.&quot;
+
+robot.run()</pre><p><code>maju_plugin.py</code>는 견본 zip과 <code>brain/maju/sdk</code>에 있습니다. 내 코드 옆에 복사합니다.</p><p>AI는 <code>description</code>을 읽고 언제 쓸지 정합니다. 그러니 어떤 때 쓰는지를 적습니다. 돌려준 글은 AI에게 가고, AI가 자기 말로 바꿔 대답합니다.</p><h2>고치면서 시험하기</h2><p><b>개발하는 폴더 연결하기</b>에 폴더의 전체 경로를 적습니다. 코드를 고친 다음 <b>자세히 → 폴더 다시 읽기</b>를 누릅니다. 오류와 <code>print</code>로 찍은 글도 같은 곳에 나옵니다.</p><h2>plugin.json</h2><table><tr><th>이름</th><th>뜻</th></tr><tr><td><code>maju_plugin</code></td><td>규격 번호. 지금은 1</td></tr><tr><td><code>id</code></td><td>영어 소문자, 숫자, 줄표. 새 버전에서도 같아야 합니다</td></tr><tr><td><code>name</code>, <code>version</code>, <code>description</code></td><td>콘솔에 보이는 이름, 버전, 설명</td></tr><tr><td><code>author</code></td><td>만든 사람. 없어도 됩니다</td></tr><tr><td><code>python</code>, <code>node</code>, <code>inside</code></td><td>실행할 파일. 하나만 적습니다. <code>inside</code>는 아래 "로봇 안에서 돌리기"를 봅니다</td></tr><tr><td><code>permissions</code></td><td>필요한 권한</td></tr><tr><td><code>tools</code></td><td>AI가 부를 수 있는 기능. 20개까지</td></tr><tr><td><code>events</code></td><td>받고 싶은 소식</td></tr><tr><td><code>changes</code></td><td>바꾸려는 원래 기능</td></tr><tr><td><code>settings</code></td><td>쓰는 사람이 콘솔에서 채우는 값</td></tr></table><h2>권한</h2><p>쓰는 사람은 켜기 전에 이 목록을 봅니다. 꼭 필요한 것만 적습니다. 새 버전이 권한을 더 바라면 다시 허락할 때까지 꺼져 있습니다.</p><table><tr><th>이름</th><th>할 수 있는 일</th></tr><tr><td><code>say</code></td><td><code>robot.say("...")</code></td></tr><tr><td><code>screen</code></td><td><code>robot.show(...)</code>, <code>robot.close(...)</code>, <code>robot.ask(...)</code></td></tr><tr><td><code>move</code></td><td><code>robot.act(표정, 몸짓, 눈)</code>, <code>robot.turn(방향, 각도)</code></td></tr><tr><td><code>look</code></td><td><code>robot.look()</code>으로 사진 한 장. 찍을 때마다 폰에서 허락을 받습니다</td></tr><tr><td><code>listen</code></td><td><code>heard</code>, <code>said</code> 소식 받기</td></tr><tr><td><code>internet</code></td><td>인터넷 연결</td></tr><tr><td><code>change</code></td><td><code>changes</code>에 적은 원래 기능 바꾸기</td></tr></table><h2>화면 띄우기</h2><pre>robot.show(&quot;result&quot;, &quot;버스&quot;, [
+    {&quot;type&quot;: &quot;number&quot;, &quot;value&quot;: &quot;7분&quot;, &quot;label&quot;: &quot;42번&quot;},
+    {&quot;type&quot;: &quot;list&quot;, &quot;items&quot;: [&quot;42번 7분 뒤&quot;, &quot;8번 12분 뒤&quot;]},
+])
+answer = robot.ask(&quot;알려 줄까요?&quot;, [&quot;네&quot;, &quot;아니요&quot;])</pre><p>블록은 <code>text</code>, <code>number</code>, <code>list</code>, <code>table</code>, <code>progress</code>, <code>chart</code>, <code>image</code>, <code>buttons</code>입니다. 같은 id로 다시 보내면 그 자리에서 바뀝니다. 그림은 <code>data:image/...</code> 주소만 됩니다.</p><h2>소식 받기</h2><pre>@robot.on(&quot;seen&quot;)
+def hello_again(event):
+    robot.act(&quot;happy&quot;, &quot;nod&quot;)</pre><table><tr><th>이름</th><th>언제</th></tr><tr><td><code>seen</code>, <code>gone</code></td><td>사람이 보이기 시작하거나 사라졌을 때</td></tr><tr><td><code>smile</code>, <code>pet</code>, <code>bump</code>, <code>near</code>, <code>loud</code></td><td>웃을 때, 쓰다듬을 때, 부딪혔을 때, 가까이 왔을 때, 큰 소리가 날 때</td></tr><tr><td><code>tilt</code>, <code>shaken</code></td><td>팔이 누워 있을 때 폰을 기울이거나 흔들면</td></tr><tr><td><code>dark</code>, <code>bright</code></td><td>방이 어두워지거나 밝아졌을 때</td></tr><tr><td><code>heard</code>, <code>said</code></td><td><code>event["text"]</code>에 사람이나 로봇이 한 말. <code>listen</code> 권한이 필요합니다</td></tr></table><h2>설정</h2><pre>&quot;settings&quot;: [
+  { &quot;key&quot;: &quot;city&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;도시&quot;, &quot;default&quot;: &quot;서울&quot; },
+  { &quot;key&quot;: &quot;key&quot;, &quot;type&quot;: &quot;secret&quot;, &quot;label&quot;: &quot;API 키&quot; },
+  { &quot;key&quot;: &quot;unit&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;단위&quot;, &quot;options&quot;: [&quot;C&quot;, &quot;F&quot;] }
+]</pre><p>종류는 <code>text</code>, <code>secret</code>, <code>number</code>, <code>switch</code>, <code>choice</code>입니다. <code>robot.settings["city"]</code>로 읽고, 켜져 있는 동안에도 바뀝니다.</p><h2>원래 있던 기능 바꾸기</h2><p>바꿀 자리를 <code>changes</code>에 적고 <code>change</code> 권한을 넣은 다음, 새 값을 돌려줍니다. <code>None</code>을 돌려주면 그대로 둡니다. 대화에 관한 자리는 <code>listen</code> 권한도 필요합니다.</p><pre>&quot;permissions&quot;: [&quot;listen&quot;, &quot;change&quot;],
+&quot;changes&quot;: [&quot;speech&quot;, &quot;tool:get_weather&quot;]</pre><pre>@robot.change(&quot;speech&quot;)
+def read(text, **more):
+    return text.replace(&quot;SQL&quot;, &quot;시퀄&quot;)
+
+@robot.change(&quot;tool:get_weather&quot;)
+def weather(value, input):
+    return &quot;맑음, 21도&quot;</pre><table><tr><th>자리</th><th>받는 것</th><th>돌려주는 것</th></tr><tr><td><code>heard</code></td><td>사람이 한 말</td><td>새 글. 빈 글이면 못 들은 것으로 합니다</td></tr><tr><td><code>context</code></td><td>AI에게 알려주는 상황, 그리고 <code>text</code></td><td>새 글</td></tr><tr><td><code>answer</code></td><td>비어 있음, 그리고 <code>text</code>와 <code>context</code></td><td>대답 전체. AI에게 묻지 않습니다</td></tr><tr><td><code>speech</code></td><td>소리 내어 읽기 직전의 한 문장</td><td>새 글. 자막은 바뀌지 않습니다</td></tr><tr><td><code>voice</code></td><td>비어 있음, 그리고 <code>text</code></td><td>소리. 22,050Hz 16비트 한 채널 PCM을 base64로</td></tr><tr><td><code>listen</code></td><td>비어 있음, 그리고 <code>pcm</code>(16,000Hz 16비트 한 채널, base64)</td><td>받아쓴 글</td></tr><tr><td><code>tool:이름</code></td><td>비어 있음, 그리고 <code>input</code></td><td>그 도구의 답</td></tr></table><p>플러그인이 실패하거나 너무 오래 걸리면 마주는 원래대로 합니다.</p><h2>뒤에서 계속 돌리기</h2><pre>@robot.background
+def clock():
+    while True:
+        time.sleep(60)</pre><p>파일은 <code>robot.data</code> 폴더에 둡니다. 새 버전으로 바꿔도 남고, 플러그인을 빼면 지워집니다.</p><h2>할 수 없는 일</h2><p>마주는 <code>python</code>과 <code>node</code> 플러그인을 각각 별도의 macOS 샌드박스에서 실행합니다. 플러그인은 자기 코드와 실행에 필요한 라이브러리를 읽고 <code>robot.data</code>에 파일을 씁니다. 직접 입력한 비밀값을 포함한 자체 설정과 허용한 이벤트도 읽습니다. 네트워크를 허용하면 같은 네트워크의 기기나 외부 서버에 이 정보를 보낼 수 있습니다. 권한을 주기 전에 코드를 확인하세요. 순수 Python 패키지는 <code>lib</code> 폴더에 넣습니다.</p><p>기능은 30초 안에 답해야 합니다. 꺼지면 다시 켜고, 연달아 네 번 꺼지면 멈춥니다. zip은 20MB, 파일 600개까지입니다.</p><h2>로봇 안에서 돌리기</h2><p>위의 방법으로 모자라면 서버 안에서 도는 플러그인을 만듭니다. 콘솔까지 포함해 무엇이든 쓰고 바꿀 수 있습니다. 쓰는 사람을 지켜 주는 장치가 없어서 콘솔이 켜기 전에 크게 경고합니다. 보통 플러그인으로 안 될 때만 고릅니다.</p><pre>{ &quot;maju_plugin&quot;: 1, &quot;id&quot;: &quot;lab&quot;, &quot;name&quot;: &quot;실험실&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;description&quot;: &quot;...&quot;, &quot;inside&quot;: &quot;main.py&quot; }</pre><pre>def setup(robot):
+    @robot.patch(robot.brain, &quot;react&quot;)
+    async def react(original, mood=None, move=None):
+        return await original(mood, &quot;nod&quot;)
+
+    @robot.tool(&quot;get_weather&quot;, &quot;지금 날씨&quot;)
+    async def weather(city=&quot;&quot;):
+        return &quot;맑음, 21도&quot;
+
+    robot.page(&quot;실험실&quot;, &quot;page.js&quot;)</pre><table><tr><th>이름</th><th>하는 일</th></tr><tr><td><code>robot.brain</code></td><td>돌고 있는 서버. <code>body</code>, <code>mind</code>, <code>mouth</code>, <code>ears</code>, <code>screens</code>, <code>memory</code>, <code>settings</code> 등</td></tr><tr><td><code>robot.patch(대상, 이름)</code></td><td>어떤 함수든 감쌉니다. 첫 값으로 원래 함수가 들어옵니다</td></tr><tr><td><code>robot.tool(이름, 설명, input, required)</code></td><td>도구를 더합니다. 원래 있던 이름이면 그것을 대신합니다</td></tr><tr><td><code>robot.change(자리)</code>, <code>robot.on(소식)</code></td><td>위와 같고 권한이 필요 없습니다. <code>voice</code>는 bytes를 돌려주고 <code>listen</code>은 bytes를 받습니다</td></tr><tr><td><code>robot.background(함수)</code></td><td>꺼질 때까지 도는 async 함수</td></tr><tr><td><code>robot.page(제목, 파일)</code></td><td>콘솔 메뉴에 화면을 더합니다. 파일은 <code>web</code> 폴더의 JavaScript입니다</td></tr><tr><td><code>robot.message(이름)</code></td><td>그 화면이 <code>ui.ask(이름, 값)</code>으로 물으면 답합니다</td></tr><tr><td><code>robot.undo(함수)</code></td><td>뺄 때 할 뒷정리</td></tr></table><p>끄면 위의 함수로 한 일은 모두 원래대로 돌아옵니다. 다른 방법으로 바꾼 것은 <code>robot.undo</code>로 되돌립니다. 서버와 같은 흐름에서 돌기 때문에 멈춰 세우면 로봇도 멈춥니다. <code>async</code>를 쓰고, 오래 걸리는 일은 <code>asyncio.to_thread</code>로 넘깁니다. <code>robot.brain</code>의 속은 버전에 따라 바뀔 수 있습니다.</p><p>화면 파일은 함수 하나를 내보냅니다.</p><pre>export default function (page, ui) {
+  page.append(ui.button(&#x27;안녕&#x27;, async () =&gt; ui.toast(await ui.ask(&#x27;hello&#x27;))))
+}</pre><p><code>ui</code>에는 <code>h</code>, <code>button</code>, <code>line</code>, <code>card</code>, <code>pad</code>, <code>toast</code>, <code>ask</code>, <code>language</code>가 있습니다.</p><p>이런 플러그인을 켠 지 20초 안에 로봇이 꺼지면, 다음에 켤 때 그 플러그인은 꺼 둡니다.</p><h2>Node.js로 만들기</h2><p>도우미는 표준 입출력으로 JSON을 한 줄씩 주고받을 뿐입니다. Node.js에서는 직접 주고받습니다.</p><pre>마주  {&quot;t&quot;:&quot;start&quot;,&quot;settings&quot;:{},&quot;language&quot;:&quot;ko&quot;,&quot;data&quot;:&quot;/...&quot;}
+나      {&quot;t&quot;:&quot;ready&quot;}
+마주  {&quot;t&quot;:&quot;call&quot;,&quot;id&quot;:1,&quot;tool&quot;:&quot;greet&quot;,&quot;input&quot;:{&quot;name&quot;:&quot;미나&quot;}}
+나      {&quot;t&quot;:&quot;result&quot;,&quot;id&quot;:1,&quot;text&quot;:&quot;...&quot;}   또는  {&quot;t&quot;:&quot;result&quot;,&quot;id&quot;:1,&quot;error&quot;:&quot;...&quot;}
+나      {&quot;t&quot;:&quot;do&quot;,&quot;id&quot;:7,&quot;what&quot;:&quot;act&quot;,&quot;input&quot;:{&quot;mood&quot;:&quot;happy&quot;,&quot;move&quot;:&quot;nod&quot;}}
+마주  {&quot;t&quot;:&quot;reply&quot;,&quot;id&quot;:7,&quot;text&quot;:&quot;...&quot;}    또는  {&quot;t&quot;:&quot;reply&quot;,&quot;id&quot;:7,&quot;error&quot;:&quot;...&quot;}
+마주  {&quot;t&quot;:&quot;change&quot;,&quot;id&quot;:2,&quot;name&quot;:&quot;speech&quot;,&quot;value&quot;:&quot;...&quot;}   result로 답하고, 그대로 두려면 null
+마주  {&quot;t&quot;:&quot;event&quot;,&quot;name&quot;:&quot;pet&quot;}  {&quot;t&quot;:&quot;settings&quot;,&quot;settings&quot;:{}}  {&quot;t&quot;:&quot;stop&quot;}</pre><p><code>what</code>은 <code>say</code>, <code>act</code>, <code>move_head</code>, <code>show_screen</code>, <code>close_screen</code>, <code>ask_person</code>, <code>wait_press</code>, <code>look</code>입니다. JSON이 아닌 줄은 기록에 남습니다.</p></body></html>

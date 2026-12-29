@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maju</title>
+<link rel="stylesheet" href="/web/boltty.css"><style>
+body{margin:0 auto;max-width:760px;padding:32px 20px 80px;background:var(--bt-side);line-height:1.65;font-size:15px}h1{font-size:28px}h2{margin-top:38px;font-size:20px}h3{margin-top:26px;font-size:16px}
+pre{overflow:auto;padding:16px;border-radius:14px;background:var(--bt-surface);font:13px/1.55 ui-monospace,Menlo,monospace}code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--bt-surface);border-radius:6px;padding:1px 6px}
+table{display:block;overflow-x:auto;border-collapse:collapse}th,td{text-align:start;padding:8px 14px 8px 0;border-bottom:1px solid var(--bt-line);vertical-align:top}</style>
+<body class="boltty"><h1>Make a plugin</h1><p>A plugin adds something new to Maju. It is a small program in Python or Node.js. People add it as a zip in the console, switch it on and off there, and remove it, all without restarting the robot.</p><h2>Try one first</h2><ol><li>In the console, open <b>Plugins</b> and download the dice sample.</li><li>Press <b>Add zip</b> and choose it. Switch it on and allow what it asks for.</li><li>Say "roll a die".</li></ol><h2>The smallest plugin</h2><pre>hello/
+  plugin.json
+  main.py
+  maju_plugin.py</pre><pre>{
+  &quot;maju_plugin&quot;: 1,
+  &quot;id&quot;: &quot;hello&quot;,
+  &quot;name&quot;: &quot;Hello&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Greets people.&quot;,
+  &quot;python&quot;: &quot;main.py&quot;,
+  &quot;permissions&quot;: [&quot;move&quot;],
+  &quot;tools&quot;: [
+    {
+      &quot;name&quot;: &quot;greet&quot;,
+      &quot;description&quot;: &quot;Greets someone by name.&quot;,
+      &quot;input&quot;: { &quot;name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Who to greet&quot; } },
+      &quot;required&quot;: [&quot;name&quot;]
+    }
+  ]
+}</pre><pre>from maju_plugin import Plugin
+
+robot = Plugin()
+
+@robot.tool
+def greet(name):
+    robot.act(&quot;happy&quot;, &quot;nod&quot;)
+    return f&quot;Greet {name} warmly.&quot;
+
+robot.run()</pre><p><code>maju_plugin.py</code> is in the samples and in <code>brain/maju/sdk</code>. Copy it next to your code.</p><p>The AI reads <code>description</code> to decide when to use a tool, so say when it fits. What you return goes to the AI, which answers in its own words.</p><h2>Work on it</h2><p>Under <b>Link a development folder</b>, enter the full path of your folder. After a change, open <b>Details</b> and press <b>Reload folder</b>. Errors and everything you <code>print</code> appear in the same place.</p><h2>plugin.json</h2><table><tr><th>Name</th><th>Meaning</th></tr><tr><td><code>maju_plugin</code></td><td>Format number. It is 1</td></tr><tr><td><code>id</code></td><td>Lowercase letters, digits and hyphens. An update must keep it</td></tr><tr><td><code>name</code>, <code>version</code>, <code>description</code></td><td>Shown in the console</td></tr><tr><td><code>author</code></td><td>Optional</td></tr><tr><td><code>python</code>, <code>node</code> or <code>inside</code></td><td>The file to run. Use one of them. See Inside the robot for <code>inside</code></td></tr><tr><td><code>permissions</code></td><td>What the plugin may do. See below</td></tr><tr><td><code>tools</code></td><td>What the AI can call, up to 20</td></tr><tr><td><code>events</code></td><td>What you want to hear about</td></tr><tr><td><code>changes</code></td><td>Which parts of the robot you replace</td></tr><tr><td><code>settings</code></td><td>Fields the person fills in on the console</td></tr></table><h2>Permissions</h2><p>People see these before they switch a plugin on. Ask only for what you need. If an update asks for more, it stays off until they agree.</p><table><tr><th>Name</th><th>Allows</th></tr><tr><td><code>say</code></td><td><code>robot.say("...")</code></td></tr><tr><td><code>screen</code></td><td><code>robot.show(...)</code>, <code>robot.close(...)</code>, <code>robot.ask(...)</code></td></tr><tr><td><code>move</code></td><td><code>robot.act(mood, move, eyes)</code>, <code>robot.turn(way, degrees)</code></td></tr><tr><td><code>look</code></td><td><code>robot.look()</code> takes one photo. The person taps to allow it every time</td></tr><tr><td><code>listen</code></td><td>The events <code>heard</code> and <code>said</code></td></tr><tr><td><code>internet</code></td><td>Connections to the internet</td></tr><tr><td><code>change</code></td><td>Replacing the parts listed in <code>changes</code></td></tr></table><h2>Screens</h2><pre>robot.show(&quot;result&quot;, &quot;Bus&quot;, [
+    {&quot;type&quot;: &quot;number&quot;, &quot;value&quot;: &quot;7 min&quot;, &quot;label&quot;: &quot;Line 42&quot;},
+    {&quot;type&quot;: &quot;list&quot;, &quot;items&quot;: [&quot;42 in 7 min&quot;, &quot;8 in 12 min&quot;]},
+])
+answer = robot.ask(&quot;Remind you?&quot;, [&quot;Yes&quot;, &quot;No&quot;])</pre><p>Blocks are <code>text</code>, <code>number</code>, <code>list</code>, <code>table</code>, <code>progress</code>, <code>chart</code>, <code>image</code> and <code>buttons</code>. Sending the same id changes the screen in place. Pictures must be <code>data:image/...</code> addresses.</p><h2>Events</h2><pre>@robot.on(&quot;seen&quot;)
+def hello_again(event):
+    robot.act(&quot;happy&quot;, &quot;nod&quot;)</pre><table><tr><th>Name</th><th>When</th></tr><tr><td><code>seen</code>, <code>gone</code></td><td>A person comes into view or leaves</td></tr><tr><td><code>smile</code>, <code>pet</code>, <code>bump</code>, <code>near</code>, <code>loud</code></td><td>Someone smiles, strokes the screen, knocks the phone, comes close or is loud</td></tr><tr><td><code>tilt</code>, <code>shaken</code></td><td>The phone is tilted or shaken while the arm rests</td></tr><tr><td><code>dark</code>, <code>bright</code></td><td>The room goes dark or light</td></tr><tr><td><code>heard</code>, <code>said</code></td><td><code>event["text"]</code> is what the person or the robot said. Needs <code>listen</code></td></tr></table><h2>Settings</h2><pre>&quot;settings&quot;: [
+  { &quot;key&quot;: &quot;city&quot;, &quot;type&quot;: &quot;text&quot;, &quot;label&quot;: &quot;City&quot;, &quot;default&quot;: &quot;Seoul&quot; },
+  { &quot;key&quot;: &quot;key&quot;, &quot;type&quot;: &quot;secret&quot;, &quot;label&quot;: &quot;API key&quot; },
+  { &quot;key&quot;: &quot;unit&quot;, &quot;type&quot;: &quot;choice&quot;, &quot;label&quot;: &quot;Unit&quot;, &quot;options&quot;: [&quot;C&quot;, &quot;F&quot;] }
+]</pre><p>Types are <code>text</code>, <code>secret</code>, <code>number</code>, <code>switch</code> and <code>choice</code>. Read them with <code>robot.settings["city"]</code>. They change while the plugin runs.</p><h2>Change what Maju already does</h2><p>List the parts in <code>changes</code>, ask for <code>change</code>, and return the new value. Return <code>None</code> to leave it alone. Parts of a conversation also need <code>listen</code>.</p><pre>&quot;permissions&quot;: [&quot;listen&quot;, &quot;change&quot;],
+&quot;changes&quot;: [&quot;speech&quot;, &quot;tool:get_weather&quot;]</pre><pre>@robot.change(&quot;speech&quot;)
+def read(text, **more):
+    return text.replace(&quot;SQL&quot;, &quot;sequel&quot;)
+
+@robot.change(&quot;tool:get_weather&quot;)
+def weather(value, input):
+    return &quot;Sunny, 21 degrees.&quot;</pre><table><tr><th>Part</th><th>You get</th><th>You return</th></tr><tr><td><code>heard</code></td><td>What the person said</td><td>New text. An empty text drops it</td></tr><tr><td><code>context</code></td><td>What the AI is told about the situation, with <code>text</code></td><td>New text</td></tr><tr><td><code>answer</code></td><td>Nothing yet, with <code>text</code> and <code>context</code></td><td>The whole answer, so the AI isn't asked</td></tr><tr><td><code>speech</code></td><td>One sentence before it is read aloud</td><td>New text. Subtitles don't change</td></tr><tr><td><code>voice</code></td><td>Nothing yet, with <code>text</code></td><td>Sound as base64: 16-bit mono PCM at 22,050 Hz</td></tr><tr><td><code>listen</code></td><td>Nothing yet, with <code>pcm</code> as base64: 16-bit mono at 16,000 Hz</td><td>The text that was spoken</td></tr><tr><td><code>tool:name</code></td><td>Nothing yet, with <code>input</code></td><td>The answer of that built-in tool</td></tr></table><p>If a plugin fails or takes too long, Maju carries on as usual.</p><h2>Running in the background</h2><pre>@robot.background
+def clock():
+    while True:
+        time.sleep(60)</pre><p>Keep files in <code>robot.data</code>. It survives updates and is deleted when the plugin is removed.</p><h2>What a plugin can't do</h2><p>Maju runs each <code>python</code> or <code>node</code> plugin in a separate macOS sandbox. It can read its code and runtime libraries and write to <code>robot.data</code>. A plugin can read its own settings, including secrets, and the events you allow. Network access can send this data to other systems, including devices on your network. Review the code before granting access. Put pure Python dependencies in <code>lib</code>.</p><p>A tool must answer within 30 seconds. A plugin that stops is started again, and switched off after it stops four times in a row. A zip may hold 20 MB and 600 files.</p><h2>Inside the robot</h2><p>When that isn't enough, write a plugin that runs inside the server. It can use and change everything, including the console. Nothing protects the person from it, so the console shows a strong warning first. Choose this only if a normal plugin can't do the job.</p><pre>{ &quot;maju_plugin&quot;: 1, &quot;id&quot;: &quot;lab&quot;, &quot;name&quot;: &quot;Lab&quot;, &quot;version&quot;: &quot;1.0.0&quot;, &quot;description&quot;: &quot;...&quot;, &quot;inside&quot;: &quot;main.py&quot; }</pre><pre>def setup(robot):
+    @robot.patch(robot.brain, &quot;react&quot;)
+    async def react(original, mood=None, move=None):
+        return await original(mood, &quot;nod&quot;)
+
+    @robot.tool(&quot;get_weather&quot;, &quot;The weather now.&quot;)
+    async def weather(city=&quot;&quot;):
+        return &quot;Sunny, 21 degrees.&quot;
+
+    robot.page(&quot;Lab&quot;, &quot;page.js&quot;)</pre><table><tr><th>Name</th><th>What it does</th></tr><tr><td><code>robot.brain</code></td><td>The running server: <code>body</code>, <code>mind</code>, <code>mouth</code>, <code>ears</code>, <code>screens</code>, <code>memory</code>, <code>settings</code> and the rest</td></tr><tr><td><code>robot.patch(target, name)</code></td><td>Wraps any function or method. The first argument is the original</td></tr><tr><td><code>robot.tool(name, description, input, required)</code></td><td>Adds a tool. The name of a built-in tool replaces it</td></tr><tr><td><code>robot.change(part)</code>, <code>robot.on(event)</code></td><td>As above, without permissions. <code>voice</code> returns bytes and <code>listen</code> gets bytes</td></tr><tr><td><code>robot.background(work)</code></td><td>Runs an async function until the plugin is switched off</td></tr><tr><td><code>robot.page(title, file)</code></td><td>Adds a page to the console menu. The file is JavaScript in your <code>web</code> folder</td></tr><tr><td><code>robot.message(name)</code></td><td>Answers <code>ui.ask(name, data)</code> from that page</td></tr><tr><td><code>robot.undo(work)</code></td><td>Runs your own clean-up</td></tr></table><p>Switching the plugin off puts back everything made with these functions. Things you change in another way need <code>robot.undo</code>. Your code shares the server's event loop, so never block it: use <code>async</code>, or <code>asyncio.to_thread</code> for slow work. <code>robot.brain</code> is not a stable interface and may change between versions.</p><p>A page exports one function:</p><pre>export default function (page, ui) {
+  page.append(ui.button(&#x27;Hello&#x27;, async () =&gt; ui.toast(await ui.ask(&#x27;hello&#x27;))))
+}</pre><p><code>ui</code> has <code>h</code>, <code>button</code>, <code>line</code>, <code>card</code>, <code>pad</code>, <code>toast</code>, <code>ask</code> and <code>language</code>.</p><p>If the robot stops within 20 seconds of starting such a plugin, it stays off the next time, so a mistake can't lock anyone out.</p><h2>Other languages and Node.js</h2><p>The helper only wraps JSON lines on standard input and output. In Node.js, write them yourself.</p><pre>Maju sends  {&quot;t&quot;:&quot;start&quot;,&quot;settings&quot;:{},&quot;language&quot;:&quot;en&quot;,&quot;data&quot;:&quot;/...&quot;}
+you send      {&quot;t&quot;:&quot;ready&quot;}
+Maju sends  {&quot;t&quot;:&quot;call&quot;,&quot;id&quot;:1,&quot;tool&quot;:&quot;greet&quot;,&quot;input&quot;:{&quot;name&quot;:&quot;Mina&quot;}}
+you send      {&quot;t&quot;:&quot;result&quot;,&quot;id&quot;:1,&quot;text&quot;:&quot;...&quot;}   or  {&quot;t&quot;:&quot;result&quot;,&quot;id&quot;:1,&quot;error&quot;:&quot;...&quot;}
+you send      {&quot;t&quot;:&quot;do&quot;,&quot;id&quot;:7,&quot;what&quot;:&quot;act&quot;,&quot;input&quot;:{&quot;mood&quot;:&quot;happy&quot;,&quot;move&quot;:&quot;nod&quot;}}
+Maju sends  {&quot;t&quot;:&quot;reply&quot;,&quot;id&quot;:7,&quot;text&quot;:&quot;...&quot;}    or  {&quot;t&quot;:&quot;reply&quot;,&quot;id&quot;:7,&quot;error&quot;:&quot;...&quot;}
+Maju sends  {&quot;t&quot;:&quot;change&quot;,&quot;id&quot;:2,&quot;name&quot;:&quot;speech&quot;,&quot;value&quot;:&quot;...&quot;}   answer with &quot;result&quot;, null to leave it
+Maju sends  {&quot;t&quot;:&quot;event&quot;,&quot;name&quot;:&quot;pet&quot;}  {&quot;t&quot;:&quot;settings&quot;,&quot;settings&quot;:{}}  {&quot;t&quot;:&quot;stop&quot;}</pre><p><code>what</code> is <code>say</code>, <code>act</code>, <code>move_head</code>, <code>show_screen</code>, <code>close_screen</code>, <code>ask_person</code>, <code>wait_press</code> or <code>look</code>. Anything that isn't JSON goes to the log.</p></body></html>
